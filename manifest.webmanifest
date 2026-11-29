@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Почта зимнего города",
+  "short_name": "Зимняя почта",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#172b28",
+  "background_color": "#172b28",
+  "icons": [
+    {
+      "src": "winter-post-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
