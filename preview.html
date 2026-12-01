@@ -42,6 +42,22 @@ body[data-screen=map] .wrap{position:fixed;top:0;left:100dvw;width:100dvh;height
   #home.home h1{font-size:clamp(20px,7dvh,50px)}
   body[data-screen=post] #game{height:100%;overflow:auto;padding:8px}
 }
+
+/* Use the full letter panel for scanned pages. */
+body[data-screen=letter] #panel .original {
+  margin-inline: calc(-1 * clamp(6px, 2vw, 14px));
+}
+body[data-screen=letter] #panel .original img {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  touch-action: pan-y pinch-zoom;
+}
+body[data-screen=letter] #panel .original img + img {
+  border-top: 2px solid #d0a571;
+}
 </style></head><body><main class="wrap">
 <section id="home" class="home"><div class="snow" aria-hidden="true"></div><h1>Почта зимнего города</h1><div class="intro-copy"><div class="elf-intro"><span class="elf-avatar" aria-hidden="true">🧝🏻</span><div><p class="elf-name">Эльф Тим, помощник почтальона</p><p id="elf-story">Привет, Ангелина! До Нового года осталось столько писем, что я один не справлюсь. Открывай конверты, ищи отправителей на карте и доставляй им подарки. Готова? Почта ждёт!</p></div></div><p><strong>Прочти письмо, найди отправителя на карте, выполни задание и забери награду!</strong></p><div class="row"><button id="enter" disabled>Нырнуть в карту</button><button id="readIntro" class="ghost" hidden>Послушать эльфа</button><p id="loading" role="status">Загружаются карта и письма…</p></div>
 </div><div id="portal" class="portal"><img data-game-map alt="Иллюстрированная карта сказочной страны"><button id="portalEntry" disabled class="portal-entry" aria-label="Нырнуть в карту через почту">✉</button><div class="swirl" aria-hidden="true">✦ ✉ ✧</div></div></section>
