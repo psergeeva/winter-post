@@ -58,7 +58,30 @@ body[data-screen=letter] #panel .original img {
 body[data-screen=letter] #panel .original img + img {
   border-top: 2px solid #d0a571;
 }
-.elf-intro #elf-story.extra-letter{color:#392a26;line-height:1.55}.extra-letter strong{display:inline-block;color:#843d49;font-family:Georgia,serif;font-size:1.15em}.extra-letter em{color:#843d49;font-family:Georgia,serif}</style></head><body><main class="wrap">
+.elf-intro #elf-story.extra-letter{color:#392a26;line-height:1.55}.extra-letter strong{display:inline-block;color:#843d49;font-family:Georgia,serif;font-size:1.15em}.extra-letter em{color:#843d49;font-family:Georgia,serif}
+#home:has(#elf-story.extra-letter) .elf-intro {
+  position: relative;
+  isolation: isolate;
+}
+#elf-story.extra-letter::before {
+  content: "";
+  position: absolute;
+  inset: 3px 4px 3px auto;
+  width: min(42%, 150px);
+  background: #d3a13e;
+  clip-path: polygon(55% 0, 100% 0, 67% 38%, 91% 38%, 25% 100%, 49% 53%, 20% 53%);
+  opacity: .16;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #elf-story.extra-letter::before { animation: extra-letter-lightning .9s ease-out; }
+  @keyframes extra-letter-lightning {
+    from { opacity: .55; }
+    to { opacity: .16; }
+  }
+}
+</style></head><body><main class="wrap">
 <section id="home" class="home"><div class="snow" aria-hidden="true"></div><h1>Почта зимнего города</h1><div class="intro-copy"><div class="elf-intro"><span class="elf-avatar" aria-hidden="true">🧝🏻</span><div><p class="elf-name">Эльф Тим, помощник почтальона</p><p id="elf-story">Привет, Ангелина! До Нового года осталось столько писем, что я один не справлюсь. Открывай конверты, ищи отправителей на карте и доставляй им подарки. Готова? Почта ждёт!</p></div></div><p><strong>Прочти письмо, найди отправителя на карте, выполни задание и забери награду!</strong></p><div class="row"><button id="enter" disabled>Нырнуть в карту</button><button id="readIntro" class="ghost" hidden>Послушать эльфа</button><p id="loading" role="status">Загружаются карта и письма…</p></div>
 </div><div id="portal" class="portal"><img data-game-map alt="Иллюстрированная карта сказочной страны"><button id="portalEntry" disabled class="portal-entry" aria-label="Нырнуть в карту через почту">✉</button><div class="swirl" aria-hidden="true">✦ ✉ ✧</div></div></section>
 <section id="arrival-story" class="scene-story" hidden aria-label="Путешествие в сказочный город">
