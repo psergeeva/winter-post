@@ -90,7 +90,6 @@ if(startLink)startLink.onclick=()=>{
  history.pushState({winterPost:true,view:'home',day:0},'');
  $('home').hidden=false;
  $('game').hidden=true;
- $('arrival-story').hidden=true;
  $('portal').classList.remove('dive');
  $('enter').disabled=false;
  $('portalEntry').disabled=false;
@@ -267,35 +266,12 @@ readIntro.onclick=async()=>{
  }
 };
 
-const introScenes=[
- ['intro-desk','Ангелина рассматривает карту при свете лампы.','Всё началось с карты, которую Ангелина разложила на столе.'],
- ['intro-magic','В огнях оживающей карты видны ёлка и почта.','Вдруг на карте зажглись окна, а вокруг ёлки закружился снег.'],
- ['intro-post','Ангелина идёт к освещённому зданию почты.','Ещё шаг, и вот она уже у дверей зимней почты!']
-];
-let introFrame=0;
-function showStoryFrame(){
- const [file,alt,caption]=introScenes[introFrame];
- const image=$('story-image');
- image.src='scenes/'+file+'.jpg';
- image.alt=alt;
- $('story-caption').textContent=caption;
- $('story-next').textContent=introFrame===introScenes.length-1?'В почту':'Дальше';
-}
-function finishStory(){
- $('arrival-story').hidden=true;
- showGame();begin();
-}
-$('story-next').onclick=()=>{
- if(introFrame+1===introScenes.length){finishStory();return;}
- introFrame++;showStoryFrame();
-};
-$('story-skip').onclick=finishStory;
 function enterCity(){
  stopIntro();
 
  if ($('enter').disabled) return;
  $('enter').disabled=true;$('portal').classList.add('dive');
- setTimeout(()=>{introFrame=0;showStoryFrame();$('home').hidden=true;$('arrival-story').hidden=false;$('story-next').focus({preventScroll:true});},matchMedia('(prefers-reduced-motion: reduce)').matches?25:3360);
+ setTimeout(()=>{showGame();begin();},matchMedia('(prefers-reduced-motion: reduce)').matches?25:3360);
 }
 $('enter').onclick=enterCity;
 $('portalEntry').onclick=enterCity;
