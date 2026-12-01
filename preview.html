@@ -58,6 +58,6 @@ body[data-screen=map] .wrap{position:fixed;top:0;left:100dvw;width:100dvh;height
   if (new URLSearchParams(location.search).get('test') !== '1' || remaining <= 0) return;
   const story = document.getElementById('elf-story');
   const greeting = story.textContent;
-  story.innerHTML = '<strong>✉ Внеочередное письмо</strong><br><br>Ангелина, кажется, мама сегодня утром расстроилась. Если хочешь, подойди и обними её.<br><br>Нам жаль, что тебе не понравились японские сладости. А посылку с твоими несъедобными подарками мы всё ещё ждём!<br><br>Твой эльф Тим';
+  story.innerHTML = '<strong>✉ Внеочередное письмо</strong><br><br>Ангелина, кажется, мама сегодня утром расстроилась. Подойди и обними её.<br><br>Нам жаль, что тебе не понравились японские сладости. А посылку с твоими несъедобными подарками мы всё ещё ждём!<br><br>Твой эльф Тим';
   setTimeout(() => { story.textContent = greeting; }, remaining);
 })();</script></body></html>
