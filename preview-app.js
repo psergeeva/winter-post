@@ -116,7 +116,12 @@ const originalText = {
 function original(key,label='Оригинал письма'){
  const scans = originalPages[key].map((src,i)=>'<img src="'+src+'" alt="'+label+', страница '+(i+1)+'">').join('');
  const pages = originalText[key];
- const text = pages?.map(page=>'<p class="original-transcript">'+escape(page)+'</p>').join('');
+ const text = pages?.map(page => {
+  const paragraph = document.createElement('p');
+  paragraph.className = 'original-transcript';
+  paragraph.textContent = page;
+  return paragraph.outerHTML;
+ }).join('');
  const body = text ? text+'<details class="original scan-only"><summary>Посмотреть скан</summary>'+scans+'</details>' : scans;
  return '<details class="original"><summary><span class="original-icon" aria-hidden="true">✉</span> '+label+'</summary>'+body+'</details>';
 }
