@@ -81,7 +81,7 @@ body[data-screen=letter] #panel .original img + img {
     to { opacity: .16; }
   }
 }
-</style></head><body><main class="wrap">
+.scan-zoom{margin:8px 10px}.scan-pages{overflow-x:auto;touch-action:pan-x pan-y pinch-zoom}.original .scan-pages.scan-enlarged img{width:180%!important;max-width:none}</style></head><body><main class="wrap">
 <section id="home" class="home"><div class="snow" aria-hidden="true"></div><h1>Почта зимнего города</h1><div class="intro-copy"><div class="elf-intro"><span class="elf-avatar" aria-hidden="true">🧝🏻</span><div><p class="elf-name">Эльф Тим, помощник почтальона</p><p id="elf-story">Привет, Ангелина! До Нового года осталось столько писем, что я один не справлюсь. Открывай конверты, ищи отправителей на карте и доставляй им подарки. Готова? Почта ждёт!</p></div></div><p><strong>Прочти письмо, найди отправителя на карте, выполни задание и забери награду!</strong></p><div class="row"><button id="home-mail" type="button" disabled>Почта</button><button id="enter" disabled>Нырнуть в карту</button><button id="readIntro" class="ghost" hidden>Послушать эльфа</button><p id="loading" role="status">Загружаются карта и письма…</p></div>
 </div><div id="portal" class="portal"><img data-game-map alt="Иллюстрированная карта сказочной страны"><button id="portalEntry" disabled class="portal-entry" aria-label="Нырнуть в карту через почту">✉</button><div class="swirl" aria-hidden="true">✦ ✉ ✧</div></div></section>
 <section id="arrival-story" class="scene-story" hidden aria-label="Путешествие в сказочный город">
@@ -100,4 +100,23 @@ body[data-screen=letter] #panel .original img + img {
   story.classList.add('extra-letter');
   story.innerHTML = '<strong>✉ Внеочередное письмо</strong><br><br>Ангелина, кажется, мама сегодня утром расстроилась. Подойди и обними её.<br><br>Нам жаль, что тебе не понравились японские сладости. А посылку с твоими несъедобными подарками мы всё ещё ждём!<br><br><em>Твой эльф Тим</em>';
   setTimeout(() => { story.textContent = greeting; story.classList.remove('extra-letter'); }, remaining);
-})();</script></body></html>
+})();</script><script>
+document.addEventListener('toggle', (event) => {
+ const scan = event.target;
+ if (!(scan instanceof HTMLDetailsElement) || !scan.matches('.original[open]') || scan.querySelector('.scan-zoom')) return;
+ const zoom = document.createElement('button');
+ zoom.type = 'button';
+ zoom.className = 'scan-zoom';
+ zoom.textContent = 'Увеличить';
+ zoom.setAttribute('aria-pressed', 'false');
+ const pages = document.createElement('div');
+ pages.className = 'scan-pages';
+ scan.querySelectorAll(':scope > img').forEach(image => pages.append(image));
+ zoom.onclick = () => {
+  const full = pages.classList.toggle('scan-enlarged');
+  zoom.setAttribute('aria-pressed', String(full));
+  zoom.textContent = full ? 'Уменьшить' : 'Увеличить';
+ };
+ scan.append(zoom, pages);
+}, true);
+</script></body></html>
