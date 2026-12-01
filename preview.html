@@ -58,7 +58,7 @@ body[data-screen=letter] #panel .original img {
 body[data-screen=letter] #panel .original img + img {
   border-top: 2px solid #d0a571;
 }
-</style></head><body><main class="wrap">
+.elf-intro #elf-story.extra-letter{padding:12px;background:#fff0c2;border:2px solid #bc654b;border-radius:10px;color:#562924}.extra-letter strong{color:#8e2c36}</style></head><body><main class="wrap">
 <section id="home" class="home"><div class="snow" aria-hidden="true"></div><h1>Почта зимнего города</h1><div class="intro-copy"><div class="elf-intro"><span class="elf-avatar" aria-hidden="true">🧝🏻</span><div><p class="elf-name">Эльф Тим, помощник почтальона</p><p id="elf-story">Привет, Ангелина! До Нового года осталось столько писем, что я один не справлюсь. Открывай конверты, ищи отправителей на карте и доставляй им подарки. Готова? Почта ждёт!</p></div></div><p><strong>Прочти письмо, найди отправителя на карте, выполни задание и забери награду!</strong></p><div class="row"><button id="enter" disabled>Нырнуть в карту</button><button id="readIntro" class="ghost" hidden>Послушать эльфа</button><p id="loading" role="status">Загружаются карта и письма…</p></div>
 </div><div id="portal" class="portal"><img data-game-map alt="Иллюстрированная карта сказочной страны"><button id="portalEntry" disabled class="portal-entry" aria-label="Нырнуть в карту через почту">✉</button><div class="swirl" aria-hidden="true">✦ ✉ ✧</div></div></section>
 <section id="arrival-story" class="scene-story" hidden aria-label="Путешествие в сказочный город">
@@ -74,6 +74,7 @@ body[data-screen=letter] #panel .original img + img {
   if (new URLSearchParams(location.search).get('test') !== '1' || remaining <= 0) return;
   const story = document.getElementById('elf-story');
   const greeting = story.textContent;
+  story.classList.add('extra-letter');
   story.innerHTML = '<strong>✉ Внеочередное письмо</strong><br><br>Ангелина, кажется, мама сегодня утром расстроилась. Подойди и обними её.<br><br>Нам жаль, что тебе не понравились японские сладости. А посылку с твоими несъедобными подарками мы всё ещё ждём!<br><br>Твой эльф Тим';
-  setTimeout(() => { story.textContent = greeting; }, remaining);
+  setTimeout(() => { story.textContent = greeting; story.classList.remove('extra-letter'); }, remaining);
 })();</script></body></html>
