@@ -42,8 +42,47 @@ body[data-screen=map] .wrap{position:fixed;top:0;left:100dvw;width:100dvh;height
   #home.home h1{font-size:clamp(20px,7dvh,50px)}
   body[data-screen=post] #game{height:100%;overflow:auto;padding:8px}
 }
-</style></head><body><main class="wrap">
-<section id="home" class="home"><div class="snow" aria-hidden="true"></div><h1>Почта зимнего города</h1><div class="intro-copy"><div class="elf-intro"><span class="elf-avatar" aria-hidden="true">🧝🏻</span><div><p class="elf-name">Эльф Тим, помощник почтальона</p><p id="elf-story">Привет, Ангелина! До Нового года осталось столько писем, что я один не справлюсь. Открывай конверты, ищи отправителей на карте и доставляй им подарки. Готова? Почта ждёт!</p></div></div><p><strong>Прочти письмо, найди отправителя на карте, выполни задание и забери награду!</strong></p><div class="row"><button id="enter" disabled>Нырнуть в карту</button><button id="readIntro" class="ghost" hidden>Послушать эльфа</button><p id="loading" role="status">Загружаются карта и письма…</p></div>
+
+/* Use the full letter panel for scanned pages. */
+body[data-screen=letter] #panel .original {
+  margin-inline: calc(-1 * clamp(6px, 2vw, 14px));
+}
+body[data-screen=letter] #panel .original img {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  touch-action: pan-y pinch-zoom;
+}
+body[data-screen=letter] #panel .original img + img {
+  border-top: 2px solid #d0a571;
+}
+.elf-intro #elf-story.extra-letter{color:#392a26;line-height:1.55}.extra-letter strong{display:inline-block;color:#843d49;font-family:Georgia,serif;font-size:1.15em}.extra-letter em{color:#843d49;font-family:Georgia,serif}
+#home:has(#elf-story.extra-letter) .elf-intro {
+  position: relative;
+  isolation: isolate;
+}
+#elf-story.extra-letter::before {
+  content: "";
+  position: absolute;
+  inset: 3px 4px 3px auto;
+  width: min(42%, 150px);
+  background: #d3a13e;
+  clip-path: polygon(55% 0, 100% 0, 67% 38%, 91% 38%, 25% 100%, 49% 53%, 20% 53%);
+  opacity: .16;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #elf-story.extra-letter::before { animation: extra-letter-lightning .9s ease-out; }
+  @keyframes extra-letter-lightning {
+    from { opacity: .55; }
+    to { opacity: .16; }
+  }
+}
+.scan-zoom{margin:8px 10px}.scan-pages{overflow-x:auto;touch-action:pan-x pan-y pinch-zoom}.original .scan-pages.scan-enlarged img{width:180%!important;max-width:none}.original-transcript{padding:0 12px;font-size:1.12rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}body[data-screen=letter] #panel .original.scan-only{margin-inline:0}</style></head><body><main class="wrap">
+<section id="home" class="home"><div class="snow" aria-hidden="true"></div><h1>Почта зимнего города</h1><div class="intro-copy"><div class="elf-intro"><span class="elf-avatar" aria-hidden="true">🧝🏻</span><div><p class="elf-name">Эльф Тим, помощник почтальона</p><p id="elf-story">Привет, Ангелина! До Нового года осталось столько писем, что я один не справлюсь. Открывай конверты, ищи отправителей на карте и доставляй им подарки. Готова? Почта ждёт!</p></div></div><p><strong>Прочти письмо, найди отправителя на карте, выполни задание и забери награду!</strong></p><div class="row"><button id="home-mail" type="button" disabled>Почта</button><button id="enter" disabled>Нырнуть в карту</button><button id="readIntro" class="ghost" hidden>Послушать эльфа</button><p id="loading" role="status">Загружаются карта и письма…</p></div>
 </div><div id="portal" class="portal"><img data-game-map alt="Иллюстрированная карта сказочной страны"><button id="portalEntry" disabled class="portal-entry" aria-label="Нырнуть в карту через почту">✉</button><div class="swirl" aria-hidden="true">✦ ✉ ✧</div></div></section>
 <section id="arrival-story" class="scene-story" hidden aria-label="Путешествие в сказочный город">
   <img id="story-image" width="520" height="520" alt="">
@@ -53,14 +92,31 @@ body[data-screen=map] .wrap{position:fixed;top:0;left:100dvw;width:100dvh;height
 </section><div id="game" hidden><header class="bar"><strong><button id="start-link" type="button">Почта зимнего города</button></strong><nav aria-label="Разделы игры"><button class="ghost" data-view="post">Почта</button><button class="ghost" data-view="map">Карта</button></nav></header>
 
 <div id="play" class="layout" hidden><section id="panel" tabindex="-1" class="paper" aria-label="Почта"></section><aside class="mapSide" id="mapSide"><div class="mapframe" id="mapframe" tabindex="0" aria-label="Прокручиваемая карта"><div class="map" id="map"><img data-game-map alt="Сказочное королевство: замок слева, площадь в центре, море справа" draggable="false"><div id="points"></div><div id="stickers"></div></div></div><p id="mapStatus" class="map-status" role="status"></p></aside></div>
-</div></main><script src="app.js?v=test-short-intro" defer></script><script>
-(() => {
+</div></main><script src="app.js?v=december-letters" defer></script><script>(() => {
   const remaining = Date.parse('2026-12-02T00:00:00+02:00') - Date.now();
-  if (new URLSearchParams(location.search).get('test') !== '1' || remaining <= 0) return;
-  const intro = document.querySelector('#home .intro-copy');
-  if (!intro) return;
-  intro.insertAdjacentHTML('beforeend', "<details id=\"special-letter\">\n  <summary>✉ Внеочередное письмо от эльфа Тима</summary>\n  <p>Ангелина, кажется, мама сегодня утром расстроилась. Если хочешь, подойди и обними её.</p>\n  <p>Нам жаль, что тебе не понравились японские сладости. А посылку с твоими несъедобными подарками мы всё ещё ждём!</p>\n  <p>Твой эльф Тим</p>\n</details>");
-  const letter = document.getElementById('special-letter');
-  setTimeout(() => { letter.hidden = true; }, remaining);
-})();
+  if (remaining <= 0) return;
+  const story = document.getElementById('elf-story');
+  const greeting = story.textContent;
+  story.classList.add('extra-letter');
+  story.innerHTML = '<strong>✉ Внеочередное письмо</strong><br><br>Ангелина, кажется, мама сегодня утром расстроилась. Подойди и обними её.<br><br>Нам жаль, что тебе не понравились японские сладости. А посылку с твоими несъедобными подарками мы всё ещё ждём!<br><br><em>Твой эльф Тим</em>';
+  setTimeout(() => { story.textContent = greeting; story.classList.remove('extra-letter'); }, remaining);
+})();</script><script>
+document.addEventListener('toggle', (event) => {
+ const scan = event.target;
+ if (!(scan instanceof HTMLDetailsElement) || !scan.matches('.original[open]') || scan.querySelector(':scope > .scan-zoom') || !scan.querySelector(':scope > img')) return;
+ const zoom = document.createElement('button');
+ zoom.type = 'button';
+ zoom.className = 'scan-zoom';
+ zoom.textContent = 'Увеличить';
+ zoom.setAttribute('aria-pressed', 'false');
+ const pages = document.createElement('div');
+ pages.className = 'scan-pages';
+ scan.querySelectorAll(':scope > img').forEach(image => pages.append(image));
+ zoom.onclick = () => {
+  const full = pages.classList.toggle('scan-enlarged');
+  zoom.setAttribute('aria-pressed', String(full));
+  zoom.textContent = full ? 'Уменьшить' : 'Увеличить';
+ };
+ scan.append(zoom, pages);
+}, true);
 </script></body></html>
