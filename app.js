@@ -291,14 +291,35 @@ function letterPanel(){
 }
 function finale(){
  const complete=state.done[31],values=state.finalValues??[];
- const solution=finalClues.map(c=>c[1]).join('');
+ const highlightedLetters=[[0,2],[1,3],[3,2],[4,1],[5,0]];
+ const wordRows=highlightedLetters.map(([clue,index])=>{
+  const word=finalClues[clue][1].toUpperCase();
+  return `<div style="font-family:monospace;white-space:pre">${' '.repeat(3-index)}${word.slice(0,index)}<mark>${word[index]}</mark>${word.slice(index+1)}</div>`;
+ }).join('');
  const ready=finalClues.every((c,i)=>normalized(values[i]??'')===c[1]);
  panel.innerHTML=`<div class="date-envelope" role="img" aria-label="${selected} декабря"><svg viewBox="0 0 86 56" aria-hidden="true" focusable="false"><rect x="2" y="2" width="82" height="52" rx="7" fill="#b33743" stroke="#ffe6a5" stroke-width="2"/><path d="M4 50L42 24 82 50" fill="none" stroke="#e98578" stroke-width="2"/><path d="M4 6L39 35Q43 39 47 35L82 6" fill="#205742" stroke="#ffda80" stroke-width="2" stroke-linejoin="round"/><circle cx="43" cy="35" r="13" fill="#ffe29b" stroke="#9d472e" stroke-width="1.5"/></svg><span aria-hidden="true">${selected}</span></div>${original('final','Новогоднее письмо')}
- ${complete?'<h3>Секрет открыт!</h3><p>Проверь сахарницу или упаковку сахара. Вдруг дома тебя ждёт записка?</p>':ready?`<p>Прочитай третий столбец сверху вниз.</p><div class="grid" aria-label="Сетка со словами">${[...solution].map(c=>`<span>${c.toUpperCase()}</span>`).join('')}</div><form id="secret"><label for="secretWord">Секретное слово</label><input id="secretWord" type="text" autocomplete="off" required><div class="row"><button>Проверить слово</button></div></form>`:`<form id="riddles">${finalClues.map(([question],i)=>`<label for="clue${i}">${i+1}. ${question}</label><input type="text" id="clue${i}" value="${escape(values[i])}" autocomplete="off">`).join('')}<div class="row"><button>Проверить ответы</button></div></form>`}${status()}`;
+ ${complete?'<h3>Секрет открыт!</h3><p>Проверь сахарницу или упаковку сахара. Вдруг дома тебя ждёт записка?</p>':ready?`<p>Прочитай выделенные буквы сверху вниз.</p><div aria-label="Слова с выделенными буквами">${wordRows}</div><form id="secret"><label for="secretWord">Секретное слово</label><input id="secretWord" type="text" autocomplete="off" required><div class="row"><button>Проверить слово</button></div></form>`:`<form id="riddles">${finalClues.map(([question],i)=>`<label for="clue${i}">${i+1}. ${question}</label><input type="text" id="clue${i}" value="${escape(values[i])}" autocomplete="off">`).join('')}<div class="row"><button type="submit">Проверить ответы</button></div><p id="riddleStatus" class="status" role="status"></p></form>`}${ready||complete?status():''}`;
 
  if($('riddles')){
    $('riddles').oninput=()=>{state.finalValues=finalClues.map((_,i)=>$('clue'+i).value);save();};
-   $('riddles').onsubmit=e=>{e.preventDefault();state.finalValues=finalClues.map((_,i)=>$('clue'+i).value);const wrong=finalClues.flatMap((c,i)=>normalized(state.finalValues[i])===c[1]?[]:[i+1]);message=wrong.length?'Проверь ответы '+wrong.join(', ')+'.':'';save();render();};
+   $('riddles').onsubmit=e=>{
+    e.preventDefault();
+    state.finalValues=finalClues.map((_,i)=>$('clue'+i).value);
+    const wrong=finalClues.flatMap(([,answer],i)=>{
+     const input=$('clue'+i);
+     const correct=normalized(input.value)===answer;
+     input.setAttribute('aria-invalid',String(!correct));
+     return correct?[]:[i+1];
+    });
+    save();
+    if(wrong.length){
+     $('riddleStatus').textContent='Проверь ответы '+wrong.join(', ')+'.';
+     return;
+    }
+    message='';
+    render();
+    $('secretWord').focus();
+   };
  }
  if($('secret'))$('secret').onsubmit=e=>{
   e.preventDefault();
